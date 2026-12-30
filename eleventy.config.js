@@ -74,6 +74,17 @@ export default function (config) {
   config.addFilter('material', (event) => check(event).material)
   config.addFilter('date', (seconds) => new Date(seconds * 1000).toISOString().slice(0, 10))
 
+  /** On a phone a row of a wide table becomes a block, so each cell carries the name of its column. */
+  config.addFilter('stack', (html) => html.replace(/<table>([\s\S]*?)<\/table>/g, (all, inner) => {
+    const names = [...inner.matchAll(/<th>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]*>/g, ''))
+    if (names.length < 3) return all
+    const rows = inner.replace(/<tr>([\s\S]*?)<\/tr>/g, (_, row) => {
+      let i = 0
+      return `<tr role="row">${row.replace(/<th>/g, '<th role="columnheader">').replace(/<td>([\s\S]*?)<\/td>/g, (_all, cell) => `<td role="cell" data-name="${names[i++]}"><div>${cell}</div></td>`)}</tr>`
+    })
+    return `<table class="stack" role="table">${rows}</table>`
+  }))
+
   /** Gives every heading an address and a link to it. */
   config.addFilter('anchors', (html) => {
     const seen = new Set()

@@ -146,7 +146,16 @@ th:last-child, td:last-child { padding-right: 0 }
 td code { white-space: nowrap }
 .law table, .law .table { max-width: 40rem }
 .text > .table + .clause { margin-top: 2.6rem }
-@media (max-width: 40rem) { table:has(th:nth-child(4)) { min-width: 34rem } }
+@media (max-width: 40rem) {
+  td code { white-space: normal; overflow-wrap: anywhere }
+  .stack, .stack tbody { display: block }
+  .stack thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .stack tr { display: block; border-top: 1px solid var(--rule); padding: .7rem 0 }
+  .stack td { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: .8rem; border: 0; padding: .14rem 0 }
+  .stack td::before { content: attr(data-name); color: var(--soft); font-size: .9rem; overflow-wrap: anywhere }
+  .stack td:first-child { display: block; font-weight: 600; padding-bottom: .25rem }
+  .stack td:first-child::before { content: none }
+}
 .date { white-space: nowrap }
 .code { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; background: var(--wash); max-width: 100% }
 .code:has(figcaption) pre { grid-column: 1 / -1; grid-row: 2 }
@@ -157,7 +166,7 @@ td code { white-space: nowrap }
 .j-text { color: var(--code-text) }
 .copy { margin: .55rem .55rem .55rem 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: .15rem .6rem; font-size: .84rem; color: var(--soft) }
 .copy:hover { color: var(--ink); border-color: var(--soft) }
-:is(p, li, td, dd, dt) > code { color: var(--code-text) }
+:is(p, li, td, td > div, dd, dt) > code { color: var(--code-text) }
 .mast code, .foot code { color: inherit }
 blockquote { margin: 0; padding: 0; font: 500 clamp(1.3rem, 1.1rem + .9vw, 1.65rem)/1.35 var(--reasons); color: var(--ink) }
 .draft + .clause { margin-top: 2.6rem }
