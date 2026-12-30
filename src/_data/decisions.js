@@ -39,10 +39,10 @@ const list = [
   },
   {
     id: 'D-02', group: 'kinds', title: 'A rating never affects trust',
-    decision: 'Trust decides whose judgement counts for you. A rating is what those people say about a post or a product. A rating never makes its author, or anybody else, trusted.',
+    decision: 'Trust decides whose judgment counts for you. A rating is what those people say about a post or a product. A rating never makes its author, or anybody else, trusted.',
     why: [
       'Trust is worked out first, because it finds the people whose word counts. Ratings are then read from those people only. Without that order, a rating is a crowd score like any other.',
-      'A named purpose can open a door, or widen whose judgement you read. A four-star review must never do either.',
+      'A named purpose can open a door, or widen whose judgment you read. A four-star review must never do either.',
       'Trust in an author covers everything they publish. Ratings handle the exceptions, such as a bad post from a good person.',
     ],
     refused: [
@@ -135,7 +135,7 @@ const list = [
   },
   {
     id: 'D-11', group: 'values', title: 'Trusting a person and trusting whom they trust are two things',
-    decision: 'Trust means that somebody’s judgement counts for you. It reaches the people they trust only when the statement also says `delegate` = `1`.',
+    decision: 'Trust means that somebody’s judgment counts for you. It reaches the people they trust only when the statement also says `delegate` = `1`.',
     why: [
       '“I trust Ben to judge this” and “I trust Ben to choose others who judge this” are different statements. Only the second one can safely be passed from person to person.',
       'If an app forgets the tag, trust reaches too few people. The other way round it would reach too many.',
@@ -335,7 +335,7 @@ const list = [
       ['Add both together', 'One author would count twice.'],
       ['Ask whether trust is for the person or only for this account', 'Two trusts for one person confuse people.'],
     ],
-    cost: 'The join is the reader’s own. A wrong binding applies a judgement to the wrong account, until the reader corrects it.',
+    cost: 'The join is the reader’s own. A wrong binding applies a judgment to the wrong account, until the reader corrects it.',
     short: 'The latest thing somebody said is what they mean. Before, the statement about the account always won. Adding both was refused, because one author would count twice.',
     src: [['trust-rules-plan.md', 'decisions', 'Trust rules, decisions 3 and 8'], [NIP[10], 'the-current-statement', 'NIP-37910, The current statement'], ['binding-design.md', 'rejected', 'Binding design, Rejected']],
   },

@@ -1,14 +1,14 @@
 ---
 layout: base.njk
 title: Digital Trust Protocol
-description: The Digital Trust Protocol (DTP) lets people write down whom they trust, sign it, and build on each other’s judgement. What it is, how it works, the full reference, and the reasons behind it.
+description: The Digital Trust Protocol (DTP) lets people write down whom they trust, sign it, and build on each other’s judgment. What it is, how it works, the full reference, and the reasons behind it.
 tools: true
 ---
 {% set deed = ex.example("key-trust").event %}
 <div class="ask">
   <div class="ask-in">
     <h1>Does anyone I trust stand behind this?</h1>
-    <p class="lead">The Digital Trust Protocol (DTP) lets people write down whom they trust, sign it, and build on each other’s judgement. Any app can then ask this question about an account, a post, or a web page, and the answer comes from your own people.</p>
+    <p class="lead">The Digital Trust Protocol (DTP) lets people write down whom they trust, sign it, and build on each other’s judgment. Any app can then ask this question about an account, a post, or a web page, and the answer comes from your own people.</p>
   </div>
   {{ "/" | seal("ask-seal") | safe }}
 </div>

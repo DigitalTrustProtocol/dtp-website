@@ -16,9 +16,9 @@ lead: What the words on this site mean, and what the source documents call the s
 | Account | Who somebody is on a platform, such as X | Avatar, X user |
 | Binding | A statement that joins an account to a key | Bind, bound |
 | Confirmed | The profile names the key, and the key claims the account | Verified, Signed |
-| Trust | This person’s judgement counts for the author | Trust, `v` = `1` |
+| Trust | This person’s judgment counts for the author | Trust, `v` = `1` |
 | Neutral | An active “no opinion”. It overrides a wider statement | Neutral, `v` = `0` |
-| Distrust | This person’s judgement does not count, and others are warned | Distrust, `v` = `-1` |
+| Distrust | This person’s judgment does not count, and others are warned | Distrust, `v` = `-1` |
 | Taking back | Saying nothing any more, with an empty value | Delete, cancel, retract, tombstone |
 | Goes on | Trust that also reaches the people this person trusts | Delegate, hop |
 | Rating | A number from 0 to 100 for one thing | Rating, score |

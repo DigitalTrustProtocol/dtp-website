@@ -27,7 +27,7 @@ Anna trusts Ben. Ben trusts Carla. Carla has an opinion about an account that An
 <li><svg viewBox="0 0 52 18"><g class="line line-neutral live"><path d="M2 9H48M40 4L48 9L40 14"/></g></svg>Neutral</li>
 </ul>
 
-Change Anna’s trust in Ben to “Trust, but not whom they trust”. The answer becomes unknown. Ben’s own judgement still counts, and the people he picks do not. Trusting somebody and trusting whom they trust are [two different things](/decisions/#d-11), so a statement says both.
+Change Anna’s trust in Ben to “Trust, but not whom they trust”. The answer becomes unknown. Ben’s own judgment still counts, and the people he picks do not. Trusting somebody and trusting whom they trust are [two different things](/decisions/#d-11), so a statement says both.
 
 Only trust carries further. Distrust and neutral are opinions about a person, and nobody follows a person they distrust.
 
@@ -73,7 +73,7 @@ A **binding** joins an account to a key. Anna trusts the account @ella_writes. B
 
 Remove what Ben says, and the trail ends at the account. Anna still trusts it, but nothing can be learned from it.
 
-A wrong binding puts one person’s judgement on another person’s face, so the evidence matters. From strong to weak:
+A wrong binding puts one person’s judgment on another person’s face, so the evidence matters. From strong to weak:
 
 1. **Your own statement.** It overrules the rest when it is newer than what the key itself says.
 2. **Both sides confirm.** The profile of the account names the key, and the key has signed that the account is its own.
