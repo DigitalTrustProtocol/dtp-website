@@ -1,0 +1,43 @@
+---
+title: Decisions
+description: Why the Digital Trust Protocol looks the way it does. Every decision with its reason, what was considered and refused, what it costs, and the source. Each one has its own link.
+lead: Why the format looks the way it does. Each decision has a number that never changes, so it can be quoted.
+wide: true
+---
+<p>First comes the decision. The <span class="reason">reason follows in this type</span>, as it was written down in the documents of the protocol or their history. A red cross marks what was considered and refused. Decisions about the format are the hard ones: once other people have published, a change loses their statements or forces every app to read two formats. Decisions about <a href="#network">reaching an answer</a> can change in any release.</p>
+{% for group in decisions.groups %}
+<h2 id="{{ group.id }}">{{ group.title }}</h2>
+{%- for d in decisions.list %}{% if d.group == group.id %}
+<article class="decision" id="{{ d.id | lower }}" aria-labelledby="{{ d.id | lower }}-t">
+  <a class="num" href="#{{ d.id | lower }}" aria-label="Link to {{ d.id }}">{{ d.id }}</a>
+  <div class="decision-body">
+    <h3 data-plain id="{{ d.id | lower }}-t">{{ d.title | inline | safe }}</h3>
+    <p>{{ d.decision | inline | safe }}</p>
+    <div class="reason">
+      {%- for w in d.why | list %}
+      <p>{{ w | inline | safe }}</p>
+      {%- endfor %}
+    </div>
+    {%- if d.refused %}
+    <ul class="refused" aria-label="Considered and refused">
+      {%- for r in d.refused %}
+      <li><strong>{{ r[0] | inline | safe }}.</strong> {{ r[1] | inline | safe }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if d.cost %}
+    <p><span class="label">The price:</span> {{ d.cost | inline | safe }}</p>
+    {%- endif %}
+    <p class="sources">{% if d.date %}Decided {{ d.date }}. {% endif %}Source: {% for s in d.src %}<a href="{{ s | sourceUrl }}">{{ s[2] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  </div>
+</article>
+{%- endif %}{% endfor %}
+{% endfor %}
+<h2 id="missing">Reasons that were never written down</h2>
+<p>For these, the rule is clear and the documents do not say why. They are listed so that nobody guesses.</p>
+<ul>
+  <li>Why <code>d</code> is a hash and not readable text. The reasons for <a href="#address">how it is built</a> are known.</li>
+  <li>Why deletion requests (kind <code>5</code>) are ignored, instead of being a second way to take a statement back.</li>
+  <li>Why the limits are 600 seconds, 128 bytes, 1,024 characters, and six decimals.</li>
+  <li>Why the tags are called <code>v</code>, <code>c</code>, and <code>s</code>, and why <code>delegate</code> and <code>score</code> are whole words.</li>
+</ul>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+---
+{% set html = content | anchors %}
+{% set toc = html | contents %}
+<div class="mast">
+  <div class="mast-in">
+    {%- if section %}
+    <p class="crumb"><a href="{{ section.url }}">{{ section.name }}</a></p>
+    {%- endif %}
+    <h1>{{ heading or title }}</h1>
+    <p class="lead">{{ lead | inline | safe }}</p>
+    {%- if facts %}
+    <dl class="facts">
+      {%- for fact in facts %}
+      <div><dt>{{ fact[0] }}</dt><dd>{{ fact[1] | inline | safe }}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+  </div>
+  {{ page.url | seal("mast-seal") | safe }}
+</div>
+<div class="sheet{% if wide %} sheet-wide{% endif %}">
+  {%- if toc.length > 2 %}
+  <details class="toc" open>
+    <summary>On this page</summary>
+    <ol>
+      {%- for item in toc %}
+      <li class="l{{ item.level }}"><a href="#{{ item.id }}">{{ item.text | safe }}</a></li>
+      {%- endfor %}
+    </ol>
+  </details>
+  {%- endif %}
+  <article class="text">
+{{ html | safe }}
+  </article>
+</div>

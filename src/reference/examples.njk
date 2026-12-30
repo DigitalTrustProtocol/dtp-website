@@ -1,0 +1,19 @@
+---
+title: Signed examples
+permalink: /reference/examples/
+section: { name: Reference, url: /reference/ }
+description: Signed example statements of the Digital Trust Protocol, valid and invalid, with the reason for each. Test whether your app reads statements the same way as other apps.
+lead: If your app accepts the first list and refuses the second, for the reasons given, it reads statements the way other apps do.
+---
+<p>Every event here is complete and signed. Copy one, or <a href="/examples.json">download them all as JSON</a>. They are made and checked again each time this site is built.</p>
+<p>The people are invented and their keys are public, so never use these keys. The accounts and posts do not exist: X numbers them by time and will not reach these numbers before the year 2078.</p>
+<p>The protocol has its own test file with 38 claims and 17 situations, each with the right answer: <a href="{{ site.docs }}dtp-examples.md">dtp-examples</a>. It also tests which statement counts, and it is the one to run your tests against. The checker on this site passes it.</p>
+<h2 id="valid">Accept these</h2>
+{%- for e in ex.examples %}{% if e.valid %}
+<details class="example" id="{{ e.id }}"><summary><span>{{ e.name }}</span><span class="meaning">Kind {{ e.event.kind }}. {{ e.event | explain }}</span></summary>{{ e.event | json | safe }}</details>
+{%- endif %}{% endfor %}
+<h2 id="invalid">Refuse these</h2>
+<p>Each one has exactly one fault.</p>
+{%- for e in ex.examples %}{% if not e.valid %}
+<details class="example" id="{{ e.id }}"><summary><span>{{ e.name }}</span><span class="fault">Kind {{ e.event.kind }}. {{ e.why | inline | safe }}</span></summary>{{ e.event | json | safe }}</details>
+{%- endif %}{% endfor %}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}{{ title }}{% else %}{{ title }} · Digital Trust Protocol{% endif %}</title>
+<meta name="description" content="{{ description }}">
+{%- if page.url != "/404.html" %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- else %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Trust Protocol">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Digital Trust Protocol. Does anyone I trust stand behind this?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1f44">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/touch.png">
+<link rel="preload" href="/assets/rule.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/reason.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% asset "css" %}">
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script type="module" src="{% asset "js" %}"></script>
+{%- if tools %}
+<script type="module" src="{% asset "tools" %}"></script>
+{%- endif %}
+</head>
+<body{% if page.url == "/" %} class="home"{% endif %}>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ "Digital Trust Protocol" | seal("brand-seal") | safe }}<span>Digital Trust Protocol</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    {%- for item in nav %}
+    <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif item.url in page.url %} class="within"{% endif %}>{{ item.name }}</a>
+    {%- endfor %}
+    <button class="search-open" type="button">Search</button>
+    <button class="theme" type="button">Dark</button>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-seal">{{ page.url | seal("small-seal") | safe }}<span>This seal is drawn from the SHA-256 hash of the address of this page, <code>{{ page.url }}</code>. Another text gives another seal. <a href="/reference/#address">The address of a statement</a> works the same way.</span></p>
+    <nav aria-label="Pages">
+      <a href="/how-it-works/">How it works</a>
+      <a href="/reference/">Reference</a>
+      <a href="/decisions/">Decisions</a>
+      <a href="/check/">Check a statement</a>
+      <a href="/glossary/">Words</a>
+      <a href="/status/">Status</a>
+    </nav>
+    <nav aria-label="Elsewhere">
+      <a href="{{ site.attention }}">Attention, the first app</a>
+      <a href="{{ site.source }}/tree/main/docs">Source documents</a>
+      <a href="{{ site.repo }}">Source of this site</a>
+      <a href="{{ site.repo }}/issues">Report an error</a>
+    </nav>
+    <p class="foot-note">No cookies, no tracking, nothing loaded from other servers.</p>
+  </div>
+</footer>
+<dialog class="search" aria-label="Search">
+  <form method="dialog"><label for="q">Search</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="A tag, a number, a word"><button>Close</button></form>
+  <ol class="hits"></ol>
+  <p class="hits-note" aria-live="polite"></p>
+</dialog>
+</body>
+</html>

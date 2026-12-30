@@ -1,0 +1,11 @@
+---
+permalink: /llms.txt
+layout: false
+eleventyExcludeFromCollections: true
+---
+# Digital Trust Protocol (DTP)
+
+> People write down whom they trust, sign it, and build on each other's judgement. DTP is a set of four draft event kinds on Nostr: 37909 (trust in a key), 37910 (trust in an account), 37911 (account and key), and 37914 (rating). Older texts use 32009, 32010, 32011, and 32014. Those numbers are out of date.
+
+{% for p in collections.all %}- [{{ p.data.title | safe }}]({{ site.url }}{{ p.url }}): {{ p.data.description | safe }}
+{% endfor %}- [Signed examples as JSON]({{ site.url }}/examples.json)

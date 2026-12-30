@@ -1,0 +1,26 @@
+{
+  "name": "dtp-website",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test",
+    "links": "node scripts/check-links.js",
+    "check": "npm test && npm run build && npm run links"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "@fontsource-variable/source-code-pro": "^6.0.2",
+    "@fontsource-variable/stix-two-text": "^6.0.1",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "esbuild": "^0.28.2",
+    "markdown-it": "^15.3.0"
+  }
+}

@@ -1,0 +1,35 @@
+---
+title: Check a statement
+description: Paste a statement of the Digital Trust Protocol and see whether it is valid, what it says in plain words, and how its address d is built. Runs in your browser, nothing is sent.
+lead: Paste an event and see what a reader makes of it. It runs in your browser, and nothing is sent anywhere.
+tools: true
+wide: true
+---
+<noscript><p class="draft">This page needs JavaScript. The rules it applies are the checklists in the <a href="/reference/">reference</a>, and the <a href="/reference/examples/">signed examples</a> can be read without it.</p></noscript>
+<h2 id="event-check">Is it valid?</h2>
+<div class="tool" id="checker">
+  <div class="fields">
+    <label class="field"><span>Take an example</span>
+      <select id="pick"><option value="">Your own event</option>
+        <optgroup label="Valid">{% for e in ex.examples %}{% if e.valid %}<option value="{{ e.id }}">{{ e.name }}</option>{% endif %}{% endfor %}</optgroup>
+        <optgroup label="Not valid">{% for e in ex.examples %}{% if not e.valid %}<option value="{{ e.id }}">{{ e.name }}</option>{% endif %}{% endfor %}</optgroup>
+      </select></label>
+    <label class="field"><span>The event</span><textarea id="event" spellcheck="false" autocapitalize="off" autocomplete="off">{{ ex.example("key-trust").event | rawJson }}</textarea></label>
+  </div>
+  <div id="result" role="status" aria-label="Result"></div>
+</div>
+<h2 id="build">Build an address</h2>
+<p><a href="/reference/#address">The address</a> <code>d</code> is a hash of a short text. Change one letter and everything after it changes, also the seal, which is drawn from the hash.</p>
+<form class="tool" id="builder" data-presets='{{ builder | dump }}' autocomplete="off">
+  <div class="fields">
+    <label class="field"><span>Kind</span><select name="kind">{% for k in kinds.list %}<option value="{{ k.no }}">{{ k.no }} · {{ k.name }}</option>{% endfor %}</select></label>
+    <label class="field"><span>Subject</span><input name="subject" value="{{ ex.key("ben") }}" spellcheck="false" autocapitalize="off"><small>A key, or a name such as user:id:… or https://…</small></label>
+    <label class="field"><span>Scope, <code>s</code></span><input name="scope" value="" spellcheck="false" autocapitalize="off"></label>
+    <label class="field"><span>Purpose, <code>c</code></span><input name="context" value="rate:information" spellcheck="false" autocapitalize="off"><small>Leave it empty for the general statement</small></label>
+    <p class="wrong" id="builder-wrong" role="status"></p>
+  </div>
+  <div>
+    <dl class="hash" style="margin-top:0"><dt>Text to hash</dt><dd><code id="builder-text">{{ ex.trustKey("anna", "ben", "1") | material }}</code></dd><dt>d</dt><dd><code id="builder-d">{{ ex.trustKey("anna", "ben", "1").tags[0][1] }}</code></dd></dl>
+    <div id="builder-seal"></div>
+  </div>
+</form>

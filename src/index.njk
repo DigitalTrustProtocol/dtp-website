@@ -1,0 +1,85 @@
+---
+layout: base.njk
+title: Digital Trust Protocol
+description: The Digital Trust Protocol (DTP) lets people write down whom they trust, sign it, and build on each other’s judgement. What it is, how it works, the full reference, and the reasons behind it.
+tools: true
+---
+{% set deed = ex.example("key-trust").event %}
+<div class="ask">
+  <div class="ask-in">
+    <h1>Does anyone I trust stand behind this?</h1>
+    <p class="lead">The Digital Trust Protocol (DTP) lets people write down whom they trust, sign it, and build on each other’s judgement. Any app can then ask this question about an account, a post, or a web page, and the answer comes from your own people.</p>
+  </div>
+  {{ "/" | seal("ask-seal") | safe }}
+</div>
+<div class="wrap">
+  <section class="deed" aria-labelledby="deed">
+    <div class="deed-head">
+      <div>
+        <h2 id="deed" class="deed-title" style="font:inherit">A trust statement</h2>
+        <blockquote>I, Anna, trust Ben to judge information, and I trust the people he trusts.</blockquote>
+      </div>
+      {{ deed | material | seal("deed-seal") | safe }}
+    </div>
+    <dl class="deed-rows">
+      <div><dt>Who says it</dt><dd>Anna, known by her key</dd><dd class="wire">pubkey {{ deed.pubkey | short }}</dd></div>
+      <div><dt>About whom</dt><dd>Ben, known by his key</dd><dd class="wire"><a href="/reference/37909/#tag-p">p</a> {{ deed.tags[1][1] | short }}</dd></div>
+      <div><dt>What</dt><dd>Trust. It could also be neutral or distrust</dd><dd class="wire"><a href="/reference/37909/#tag-v">v</a> 1</dd></div>
+      <div><dt>For what</dt><dd>To judge information. Not for money, not for a door</dd><dd class="wire"><a href="/reference/37909/#tag-c">c</a> rate:information</dd></div>
+      <div><dt>How far</dt><dd>It goes on to the people Ben trusts</dd><dd class="wire"><a href="/reference/37909/#tag-delegate">delegate</a> 1</dd></div>
+      <div><dt>When</dt><dd>30 December 2026. A newer statement replaces it</dd><dd class="wire">created_at {{ deed.created_at }}</dd></div>
+      <div><dt>Signature</dt><dd>Only Anna’s key can make it, and anyone can check it</dd><dd class="wire">sig {{ deed.sig | short }}</dd></div>
+    </dl>
+    <p class="deed-foot">This is a complete, signed statement. <a href="/check/#key-trust">Open it in the checker</a> and change a letter to see what happens. Anna, Ben, and everyone else on this site are invented.</p>
+  </section>
+
+  <section class="two" aria-labelledby="problem">
+    <h2 id="problem">The look of a thing no longer tells you what it is worth</h2>
+    <div>
+      <p>There is more information than anyone can check, and AI has made it almost free to produce. A fake shop, a fake expert, and a fake crowd now look like the real ones.</p>
+      <p>Platforms answer with check marks, follower counts, and algorithms. Those can be bought or gamed, everyone gets the same answer, and the platform decides.</p>
+      <p>People have always solved this in another way: they ask somebody they trust. DTP makes that work between strangers’ apps. A thousand fake accounts can praise each other all day, and it means nothing to you as long as nobody you trust trusts them.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="example">
+    <h2 id="example">One example</h2>
+    <div class="two" style="margin-top:1.6rem">
+      <p>Anna meets the account @harbour_news for the first time. She trusts Ben, Ben trusts Carla, and Carla has distrusted the account because it posts old photos as if they were new.</p>
+      <p>Anna’s app follows the statements from person to person and tells her what it found. No company was asked, and somebody with other friends may get another answer. Change what the three say and see what Anna sees.</p>
+    </div>
+    {% network "travel" %}
+    <p class="more"><a href="/how-it-works/">How trust travels, step by step</a></p>
+  </section>
+
+  <section aria-labelledby="four">
+    <h2 id="four">Four kinds of statement</h2>
+    <ul class="kinds">
+      {%- for k in kinds.list %}
+      <li><a href="/reference/{{ k.no }}/">{{ ("/reference/" + k.no + "/") | seal("") | safe }}<span class="no">{{ k.no }}</span><strong>{{ k.name }}</strong><span class="q">{{ k.question }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    <p class="more">The numbers are event kinds in <a href="https://github.com/nostr-protocol/nostr">Nostr</a>, an open network where everything is signed with a key and nobody owns the servers. DTP uses it to publish statements and to find them. <a href="/reference/">The full reference</a></p>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">The reasons are written down</h2>
+    <p style="max-width:40rem;margin-top:1.2rem">Why does the format look like this, and what was refused on the way? The reference prints the reason beside the rule. All {{ decisions.list.length }} decisions have a number and a link of their own.</p>
+    <ul class="asked-list">
+      {%- for id in ["D-02", "D-11", "D-33", "D-10"] %}
+      {%- set d = decisions.byId[id] %}
+      <li><h3><a href="/decisions/#{{ id | lower }}">{{ d.title }}</a></h3><p>{{ d.short | inline | safe }}</p></li>
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="/decisions/">All decisions</a></p>
+  </section>
+
+  <section class="two" aria-labelledby="state">
+    <h2 id="state">Where it stands</h2>
+    <div>
+      <p>The four kinds are <strong>drafts</strong>. They are not registered, and they are not official Nostr standards (NIPs). The format was settled in December 2026, before the first community starts to publish.</p>
+      <p>The first app is <a href="{{ site.attention }}">Attention</a>, a browser extension that shows what your own network thinks of accounts and posts on X. A second, independent app would be very welcome: <a href="/reference/examples/">the signed examples</a> tell you whether yours reads statements in the same way.</p>
+      <p><a href="/status/">What is built, planned, and open</a></p>
+    </div>
+  </section>
+</div>
