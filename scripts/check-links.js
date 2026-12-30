@@ -38,6 +38,8 @@ if (process.argv.includes('--web')) {
     } catch (error) { wrong.push(`${page}: ${link} → ${error.message}`) }
   }
 }
+const found = JSON.parse(readFileSync('_site/search.json', 'utf8'))
+if (found.length < 100 || found.some((s) => !s.text || !s.title)) wrong.push('search.json: sections are missing, or have no text')
 for (const line of wrong) console.log(line)
 console.log(`${pages.length} pages, ${web.size} links to other sites${process.argv.includes('--web') ? '' : ' (not asked)'}, ${wrong.length} wrong`)
 process.exitCode = wrong.length ? 1 : 0

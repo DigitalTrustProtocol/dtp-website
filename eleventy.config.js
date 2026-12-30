@@ -13,7 +13,7 @@ const DOCS = 'https://github.com/DigitalTrustProtocol/BrowserExtension/blob/main
 const COMMITS = 'https://github.com/DigitalTrustProtocol/BrowserExtension/commit/'
 
 const md = markdownIt({ html: true, typographer: false })
-const inline = (text) => md.renderInline(text ?? '')
+const inline = (text) => md.renderInline(text ?? '').replace(/\d{4}-\d\d-\d\d/g, '<span class="date">$&</span>')
 const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const slug = (text) => text.toLowerCase().replace(/<[^>]*>/g, '').replace(/&[a-z]+;/g, '').replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-')
 

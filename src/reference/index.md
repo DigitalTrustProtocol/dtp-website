@@ -8,10 +8,10 @@ lead: What all four kinds have in common. Beside each rule stands the reason for
 
 ## The four kinds
 
-| Kind | Name | Question | About | Value |
-| --- | --- | --- | --- | --- |
+| Kind | Name | Question | Value |
+| --- | --- | --- | --- |
 {% for k in kinds.list -%}
-| [`{{ k.no }}`](/reference/{{ k.no }}/) | {{ k.name }} | {{ k.question }} | {{ k.about }} | {{ k.values }} |
+| [`{{ k.no }}`](/reference/{{ k.no }}/) | {{ k.name }} | {{ k.question }} | {{ k.values }} |
 {% endfor %}
 
 {% rule "D-01", "D-05", "D-07" %}

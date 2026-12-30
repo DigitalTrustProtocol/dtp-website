@@ -112,6 +112,6 @@ Your own statement is the nearest answer, so you would be the last to hear that 
 
 ## Run it yourself
 
-The networks on [How it works](/how-it-works/) use this search, in about 150 lines: [walk.js]({{ site.repo }}/blob/main/lib/walk.js). It gives the right answer to all 17 situations in the [example claims]({{ site.docs }}dtp-examples.md) of the protocol.
+The networks on [How it works](/how-it-works/) use this search, in fewer than 200 lines: [walk.js]({{ site.repo }}/blob/main/lib/walk.js). It gives the right answer to all 17 situations in the [example claims]({{ site.docs }}dtp-examples.md) of the protocol.
 
 <p class="sources">Sources: <a href="{{ site.docs }}ResolverRules.md">ResolverRules.md</a>, <a href="{{ site.docs }}binding-resolution.md">binding-resolution.md</a>, <a href="{{ site.docs }}trust-warnings.md">trust-warnings.md</a></p>

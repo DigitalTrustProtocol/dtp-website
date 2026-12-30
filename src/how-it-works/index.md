@@ -49,7 +49,7 @@ The same limit decides whom the search follows. Let Ella be distrusted by Anna, 
 
 ## Fake crowds
 
-The three accounts on the right trust each other and praise @harbour_news. There could be a million of them. The answer is still unknown, because no arrow leads from Anna to any of them.
+The three fakes on the right trust each other and praise @harbour_news. There could be a million of them. The answer is still unknown, because no arrow leads from Anna to any of them.
 
 {% network "fakes" %}
 
@@ -88,7 +88,7 @@ Trust is about people. A rating is about one thing: a post, a page, a product. I
 
 {% network "rating" %}
 
-Ben’s rating counts because Anna trusts Ben. The stranger’s does not. Let Anna trust the stranger, and the two are averaged. It never works the other way round: no rating, however good, [makes anybody trusted](/decisions/#d-02).
+Ben’s rating counts because Anna trusts Ben. Farid is a stranger to her, so his does not. Let Anna trust Farid, and the two are averaged. It never works the other way round: no rating, however good, [makes anybody trusted](/decisions/#d-02).
 
 ## Trust for a purpose
 

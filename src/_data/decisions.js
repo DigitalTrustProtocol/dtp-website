@@ -180,14 +180,14 @@ const list = [
 
   // ─── Address ──────────────────────────────────────────────────
   {
-    id: 'D-15', group: 'address', title: 'Only what identifies the slot goes into d',
+    id: 'D-15', group: 'address', title: 'Only what identifies the slot goes into `d`',
     decision: 'The subject, its scope, and the purpose are hashed. The value, `delegate`, labels, dates, and the note are not.',
     why: 'You can then change your mind, add a label, or correct the note, and it is still the same statement. Otherwise every change would leave the old one standing beside the new one.',
     short: 'Changing the value, a label, or the note must replace the same statement. If they were part of `d`, every change would leave the old one standing beside the new one.',
     src: [[NIP[14], 'implementation-rationale', 'NIP-37914, Implementation rationale'], [NIP[9], 'building-d', 'NIP-37909, Building d']],
   },
   {
-    id: 'D-16', group: 'address', title: 'Every reader calculates d again',
+    id: 'D-16', group: 'address', title: 'Every reader calculates `d` again',
     decision: 'A reader builds `d` from the tags. When it does not match, the event is invalid.',
     why: 'An address can then never claim one slot while the tags describe another. It also proves which tag is the subject when an event carries more than one.',
     short: 'An address can then never claim one slot while the tags describe another. It also proves which tag is the subject when there is more than one.',
@@ -249,7 +249,7 @@ const list = [
     id: 'D-23', group: 'names', title: 'Use the Nostr name when there is one', date: '2026-12-28',
     decision: 'A web page is `https://…` and a book is `isbn:…`, as in [NIP-73](https://github.com/nostr-protocol/nips/blob/master/73.md). DTP has names of its own only for accounts, posts, and file hashes.',
     why: 'Otherwise two apps talk about the same page under two names and never see each other’s ratings. The three exceptions have no name in NIP-73.',
-    refused: [['`web:https://…`', 'It was DTP’s own form for a page.']],
+    refused: [['A form of its own for a page', 'DTP used `web:https://…` before.']],
     short: 'Two apps that name the same page in two ways never see each other’s ratings. DTP’s own form for a page, `web:https://…`, was dropped. Accounts, posts, and file hashes have no name in NIP-73.',
     src: [[Q, '3-how-things-are-named', 'Open questions, 3'], [NIP[14], 'subject-tags-hints-k-and-s', 'NIP-37914, Subject tags']],
   },
@@ -278,7 +278,7 @@ const list = [
     src: [[NIP[9], 'open-statement', 'NIP-37909, Open statement'], [NIP[11], 'pubkey-p', 'NIP-37911, Pubkey']],
   },
   {
-    id: 'D-27', group: 'open', title: 'The short tag names l, x, and y were kept', date: '2026-12-28',
+    id: 'D-27', group: 'open', title: 'The short tag names `l`, `x`, and `y` were kept', date: '2026-12-28',
     decision: '`l` is a label, `x` is “active from”, and `y` is “active until”. Elsewhere in Nostr, `l` carries the name of a vocabulary and `x` is the hash of a file.',
     why: 'The kind number defines what the tags mean, and an app only reads the kinds it knows. Only the tags of the base protocol, such as `d`, are fixed. One letter also lets a relay search by label.',
     refused: [['Nostr’s own `expiration` tag', 'Relays delete those events.']],
@@ -295,7 +295,7 @@ const list = [
     ],
     refused: [['New tags named `seen` and `author`', 'The ordinary `i` and `s` are used, because the kind defines what they mean and a relay can search them.']],
     cost: 'On trust in a key it is a public hint that the key and the account belong together, even if the owner has not said so.',
-    short: 'It cannot be added later. If the person changes key, it shows whom the trust was about. The price is a public hint that key and account belong together.',
+    short: 'It cannot be added later. Beside a key, it shows whom the trust was about if the person changes key. Beside a post, it tells who wrote it, so an author’s ratings can be found.',
     src: [[Q, '2-the-statement-does-not-record-what-the-person-saw', 'Open questions, 2']],
   },
   {

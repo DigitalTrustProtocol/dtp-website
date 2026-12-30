@@ -13,7 +13,7 @@
   --paper: #fff; --wash: #f2f5fa; --wash-2: #e6ecf5; --rule: #cdd8e8;
   --ink: #0e1d38; --soft: #4a5b78; --link: #174a9b; --link-line: #a9c0e4;
   --red: #a8261b; --red-wash: #fbeeec;
-  --code-text: #174a9b;
+  --code-text: #174a9b; --pill: #0a1f44;
   --rules: Rule, system-ui, sans-serif; --reasons: Reason, Georgia, serif; --mono: Code, ui-monospace, monospace;
   --page: 84rem; --gap: clamp(1.1rem, 4vw, 3rem);
 }
@@ -22,14 +22,14 @@
   --deep: #071833; --deep-2: #10274f; --deep-line: #34548a; --engrave: #4a71ac;
   --paper: #0b1c39; --wash: #11274b; --wash-2: #18325e; --rule: #2b4674;
   --ink: #e7eefa; --soft: #a9bcd9; --link: #a5c5f7; --link-line: #45659c;
-  --red: #ffa196; --red-wash: #3a2036; --code-text: #b5cffa;
+  --red: #ffa196; --red-wash: #3a2036; --code-text: #b5cffa; --pill: #3a609f;
 } }
 :root[data-theme='dark'] {
   color-scheme: dark;
   --deep: #071833; --deep-2: #10274f; --deep-line: #34548a; --engrave: #4a71ac;
   --paper: #0b1c39; --wash: #11274b; --wash-2: #18325e; --rule: #2b4674;
   --ink: #e7eefa; --soft: #a9bcd9; --link: #a5c5f7; --link-line: #45659c;
-  --red: #ffa196; --red-wash: #3a2036; --code-text: #b5cffa;
+  --red: #ffa196; --red-wash: #3a2036; --code-text: #b5cffa; --pill: #3a609f;
 }
 
 *, ::before, ::after { box-sizing: border-box }
@@ -136,8 +136,7 @@ h3 { font: 650 1.13rem/1.35 var(--rules) }
 /* ── Tags, tables, code ── */
 .tag-head code { font-size: 1.35rem; font-weight: 600; color: var(--code-text) }
 .need { font: 600 .84rem/1 var(--rules); padding: .26rem .5rem; border: 1px solid var(--rule); border-radius: 3px; vertical-align: .18em; margin-left: .35rem; color: var(--soft); white-space: nowrap }
-.need-required { background: var(--deep); border-color: var(--deep); color: var(--deep-text) }
-:root[data-theme='dark'] .need-required { border-color: var(--deep-line) }
+.need-required { background: var(--pill); border-color: var(--pill); color: #f3f7fd }
 .tag-note { font-weight: 450; color: var(--soft); font-size: 1rem }
 .table { overflow-x: auto; max-width: 100% }
 table { border-collapse: collapse; width: 100%; font-size: .97rem; line-height: 1.45; font-variant-numeric: tabular-nums }
@@ -146,17 +145,22 @@ th { font-weight: 650; border-bottom: 1.5px solid var(--ink); white-space: nowra
 th:last-child, td:last-child { padding-right: 0 }
 td code { white-space: nowrap }
 .law table, .law .table { max-width: 40rem }
-.code { position: relative; background: var(--wash); max-width: 100% }
-.code figcaption { padding: .75rem 5rem .2rem 1.1rem; font-size: .95rem; font-weight: 550 }
+.text > .table + .clause { margin-top: 2.6rem }
+@media (max-width: 40rem) { table:has(th:nth-child(4)) { min-width: 34rem } }
+.date { white-space: nowrap }
+.code { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; background: var(--wash); max-width: 100% }
+.code:has(figcaption) pre { grid-column: 1 / -1; grid-row: 2 }
+.code figcaption { padding: .75rem .5rem .2rem 1.1rem; font-size: .95rem; font-weight: 550 }
 .code pre { margin: 0; padding: .85rem 1.1rem 1rem; overflow-x: auto; font: 400 .86rem/1.6 var(--mono); tab-size: 2 }
 .code pre code { font-size: 1em }
 .j-key { font-weight: 600 }
 .j-text { color: var(--code-text) }
-.copy { position: absolute; top: .5rem; right: .5rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: .15rem .6rem; font-size: .84rem; color: var(--soft) }
+.copy { margin: .55rem .55rem .55rem 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: .15rem .6rem; font-size: .84rem; color: var(--soft) }
 .copy:hover { color: var(--ink); border-color: var(--soft) }
 :is(p, li, td, dd, dt) > code { color: var(--code-text) }
 .mast code, .foot code { color: inherit }
 blockquote { margin: 0; padding: 0; font: 500 clamp(1.3rem, 1.1rem + .9vw, 1.65rem)/1.35 var(--reasons); color: var(--ink) }
+.draft + .clause { margin-top: 2.6rem }
 .draft { border: 1px solid var(--rule); padding: .9rem 1.15rem; max-width: 40rem }
 
 /* ── Decisions ── */
@@ -283,6 +287,7 @@ select, .field input, .field textarea { background: var(--paper); border: 1px so
 .ask h1 { font-size: clamp(2.7rem, 1.3rem + 6vw, 6.4rem); line-height: 1; max-width: 10.5em; letter-spacing: -.022em }
 .ask .lead { max-width: 37rem }
 .ask-seal { position: absolute; width: min(64rem, 150vw); height: min(64rem, 150vw); right: max(-22rem, -40vw); top: 50%; translate: 0 -50%; color: var(--engrave); opacity: .5; stroke-width: .28 }
+@media (max-width: 46rem) { .ask-seal { opacity: .3 } }
 .wrap { max-width: var(--page); margin: auto; padding-inline: var(--gap) }
 .deed { position: relative; z-index: 2; margin-top: clamp(-10.5rem, -13vw, -6.5rem); background: var(--paper); border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: -.55rem; padding: clamp(1.6rem, 4.5vw, 3.6rem) }
 .deed-head { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; align-items: start }
